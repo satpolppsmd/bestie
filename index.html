@@ -543,7 +543,8 @@ function lvTunggu(){
     if(!j.ok){ if(j.tidakLangsung) return lvSelesai(); throw new Error(j.error); }
     var baru = j.versi!==LV.versi;
     if(baru) lvTampil(j);
-    if(j.tahap==='akhir') return setTimeout(lvSelesai, baru ? 5000 : 0);   // tampilkan peringkat akhir sebentar
+    // tampilkan peringkat akhir sebentar, lalu minta kuesioner pada detik acak (5–13 dtk) agar ribuan HP tidak serentak membebani server
+    if(j.tahap==='akhir') return setTimeout(lvSelesai, (baru ? 5000 : 0) + Math.floor(Math.random()*8000));
     lvTunggu();
   }).catch(function(e){ if(LV.token===token) lvGalat(e.message); });
 }
