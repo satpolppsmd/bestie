@@ -55,7 +55,7 @@ body.fs #bar:hover{opacity:1}
   <p>Pilih jenjang. Setelah sekali dibuka di perangkat ini, presentasi tetap bisa dipakai walau tanpa internet.</p>
   <div class="jj">
     <button data-j="smp">SMP<small>12 slide</small></button>
-    <button data-j="sma">SMA/SMK<small>12 slide</small></button>
+    <button data-j="sma">SMA/SMK<small>8 slide</small></button>
   </div>
   <div id="offline">Menyiapkan mode offline…</div>
   <div class="bantu">Panah kiri/kanan atau ketuk tepi layar untuk pindah slide · F layar penuh · N catatan penyaji · G semua slide</div>
@@ -78,7 +78,7 @@ body.fs #bar:hover{opacity:1}
 <div id="kisi" class="hide"><div class="tutup"><b id="kisiJudul"></b><button id="kisiTutup">Tutup</button></div><div class="g" id="kisiIsi"></div></div>
 
 <script>
-var N = 12, J = null, i = 0, CAT = null;
+var JML = {smp: 12, sma: 8}, N = 12, J = null, i = 0, CAT = null;
 function $(s){ return document.querySelector(s); }
 function src(j,n){ return j + '/' + n + '.webp'; }
 function simpan(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
@@ -87,7 +87,7 @@ function baca(k){ try{ return localStorage.getItem(k); }catch(e){ return null; }
 fetch('catatan.json').then(function(r){ return r.json(); }).then(function(d){ CAT = d; tampil(); }).catch(function(){});
 
 function mulai(j){
-  J = j; i = Math.max(0, Math.min(N-1, parseInt(baca('bestie_pres_'+j)||'0',10)||0));
+  J = j; N = JML[j] || 12; i = Math.max(0, Math.min(N-1, parseInt(baca('bestie_pres_'+j)||'0',10)||0));
   $('#pilih').classList.add('hide'); $('#layar').classList.remove('hide');
   history.replaceState(null,'','#'+j+'/'+(i+1));
   tampil();

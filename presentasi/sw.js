@@ -1,11 +1,12 @@
 // Service worker presentasi BESTIE: simpan semua slide agar bisa dipakai tanpa internet.
 // Ubah VERSI setiap kali slide diganti supaya perangkat mengunduh versi baru.
-var VERSI = 'bestie-pres-3';
+var VERSI = 'bestie-pres-4';
 var BERKAS = ['./', 'index.html', 'catatan.json'];
-['smp', 'sma'].forEach(function (j) { for (var n = 1; n <= 12; n++) BERKAS.push(j + '/' + n + '.webp'); });
+var JML = { smp: 12, sma: 8 };
+['smp', 'sma'].forEach(function (j) { for (var n = 1; n <= JML[j]; n++) BERKAS.push(j + '/' + n + '.webp'); });
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(VERSI).then(function (c) { return c.addAll(BERKAS); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(VERSI).then(function (c) { return c.addAll(BERKAS.map(function (b) { return new Request(b, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (k) {
